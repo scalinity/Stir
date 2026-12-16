@@ -74,7 +74,7 @@ Deno.test('push_register: AUTH-01 on missing Authorization', async () => {
 // VAL-01
 // ---------------------------------------------------------------------------
 
-Deno.test('push_register: VAL-01 when apns_token is not 64 hex', async () => {
+Deno.test('push_register: VAL-01 when apns_token is not even-length hex', async () => {
   const { session_jwt } = await quickBootstrap();
   const res = await callPushRegister(validBody({ apns_token: 'zzzz' }), session_jwt);
   assertEquals(res.status, 400);

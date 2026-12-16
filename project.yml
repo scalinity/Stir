@@ -80,7 +80,7 @@ targets:
       path: Stir/App/Info.plist
       properties:
         CFBundleDisplayName: Stir
-        CFBundleShortVersionString: "0.1.0"
+        CFBundleShortVersionString: "1.0.0"
         CFBundleVersion: "1"
         UILaunchScreen:
           UIColorName: LaunchBackground
@@ -210,7 +210,7 @@ targets:
         SKIP_INSTALL: YES
         GENERATE_INFOPLIST_FILE: NO
         # Must match parent Stir app. Xcode warns otherwise.
-        MARKETING_VERSION: "0.1.0"
+        MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: "1"
       configs:
         Debug:
@@ -273,7 +273,7 @@ targets:
         SKIP_INSTALL: YES
         GENERATE_INFOPLIST_FILE: NO
         # Must match parent Stir app. Xcode warns otherwise.
-        MARKETING_VERSION: "0.1.0"
+        MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: "1"
       configs:
         Debug:

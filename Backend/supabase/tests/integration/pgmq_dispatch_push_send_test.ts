@@ -51,8 +51,8 @@ function quietLogger(): { info: (msg: string, fields?: Record<string, unknown>) 
   return { info: () => {} };
 }
 
-/** Hex-shaped 64-char APNs token. PushSendPayloadSchema rejects anything
- *  else. We generate a random hex per test so seeded device_installations
+/** Hex-shaped 64-char APNs token (today's 32-byte size; the schema also
+ *  accepts longer even-length hex, see APNS_TOKEN_REGEX). We generate a random hex per test so seeded device_installations
  *  rows don't collide across tests. */
 function randomApnsToken(): string {
   const bytes = new Uint8Array(32);

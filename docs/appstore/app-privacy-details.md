@@ -55,14 +55,14 @@ Sync rule: any data collection / subprocessor change updates BOTH this doc AND `
 ### User Content
 
 **Photos or Videos**
-- Collected: YES — scan images base64-encoded to `pantry-parse` → Gemini
+- Collected: YES — scan images base64-encoded to `pantry-parse` → Anthropic Claude API (operator-selected Gemini fallback possible)
 - Linked to identity: YES (canonical_user_key in request)
 - Used for tracking: NO
 - Purposes: App Functionality
 - Retention: raw scan images purge within 7 days (spec §11)
 
 **Audio Data**
-- Collected: YES — voice Cook Mode PCM16 16kHz to Gemini Live
+- Collected: YES — Premium voice Cook Mode PCM16 24kHz streamed directly from the app to OpenAI's Realtime API
 - Linked to identity: YES (session-scoped, ephemeral-token-bound)
 - Used for tracking: NO
 - Purposes: App Functionality
@@ -98,7 +98,9 @@ Disclosed in Privacy Policy. Must match `docs/legal/privacy-policy.md` §5.
 
 | Vendor | Service | Data | Purpose | Retention |
 |---|---|---|---|---|
-| Google LLC | Gemini API (all AI features) | Scan images, voice audio, free-text constraints | AI inference | Paid-tier: not retained for training; processed + discarded per request |
+| Anthropic, PBC | Claude API (text and image features) | Scan photos, recipe text, constraints, dietary preferences, pantry/recipe context | AI inference | Excluded from training by default; standard API retention up to 30 days (Privacy Policy §5) |
+| OpenAI | Realtime API (Premium voice) | Voice audio, recipe, pantry and dietary context, tool requests/results | AI inference | Excluded from training by default; abuse-monitoring logs up to 30 days (Privacy Policy §5) |
+| Google LLC | Paid Gemini API (operator-selected text/image fallback only) | Text/image inputs and the context needed for those requests | AI inference | Paid-tier terms: not used to improve Google products |
 | Supabase Inc. | Postgres + Edge Functions | canonical_user_key, quotas, entitlements, AI request logs (no user content) | Operational compute | 30d raw / 13mo aggregate (spec §11) |
 | RevenueCat Inc. | Subscription management | App Store receipts, subscription events | Entitlement state | RevenueCat standard retention |
 | PostHog Inc. | Product analytics | Pseudonymous event stream keyed on canonical_user_key | Analytics + flags | 13 months (spec §11) |

@@ -201,6 +201,9 @@ struct PaywallView: View {
             trialDisclosureView(package: offerings.primaryTrialPackage)
             restoreRow
             legalLinks
+            // Release gate §8: food-safety fine print on every paywall
+            // trigger (docs/legal/food-safety-disclaimer.md).
+            FoodSafetyFootnote(text: FoodSafetyCopy.paywallFinePrint)
         }
         .padding(.horizontal, CGFloat.Stir.space5)
         .padding(.vertical, CGFloat.Stir.space6)

@@ -1,7 +1,7 @@
 # Release Gate Checklist — Step 9 → App Store Submission
 
 **Status owner:** Daniel
-**Last updated:** 2026-04-24
+**Last updated:** 2026-12-16 (code-side audit; see notes on each line)
 
 Every item below MUST be ticked before submitting Stir v1.0.0 to App Store review.
 
@@ -18,7 +18,7 @@ Pass criterion: every box checked OR explicit "Blocked on:" entry with owner + E
 
 - [ ] `xcodebuild build -scheme Stir -destination 'platform=iOS Simulator,name=iPhone 17 Pro'` returns BUILD SUCCEEDED with zero non-noise warnings
 - [ ] `deno test --config Backend/supabase/functions/deno.json --allow-all Backend/supabase/tests/` all green in isolation (full-suite flakiness per CLAUDE.md §Deferred shared-edge-runtime entry acknowledged but not blocking)
-- [ ] No API keys in iOS bundle: `grep -rn "AIzaSy\|sk-proj\|sk-[a-zA-Z0-9]\{20\}\|AQ\." Stir/ --include="*.swift" --include="*.plist" --include="*.xcconfig"` returns zero matches (confirmed 2026-04-24, Phase 0)
+- [x] No API keys in iOS bundle: `grep -rn "AIzaSy\|sk-proj\|sk-[a-zA-Z0-9]\{20\}\|AQ\." Stir/ --include="*.swift" --include="*.plist" --include="*.xcconfig"` returns zero matches (confirmed 2026-04-24, Phase 0; re-run 2026-12-16 over Stir/, Extensions/, Shared/: zero matches)
 
 ---
 
@@ -40,12 +40,12 @@ Reference: `docs/qa/beta-qa-checklist.md` sections "Cold install" through "Offli
 ## 2. Voice Cook Mode
 
 - [ ] Voice works for Premium+ (happy + barge-in + tool-call + refresh + close)
-- [ ] Forced fallback tested (`disable_cook_realtime=true` flag + AI-VOICE-01 banner + Speech → Gemini text → AVSpeechSynthesizer)
+- [ ] Forced fallback tested (`disable_cook_realtime=true` flag + AI-VOICE-01 banner + Speech → text model (Claude) → AVSpeechSynthesizer)
 - [ ] Free tier voice-tap → ENT-VOICE-01 paywall (verified)
 - [ ] Voice cap enforcement: Premium 13/mo, Pro 27/mo (ADR 0015)
 - [ ] `voice_turn_stuck_watchdog_fired` rate < 5% of tool-call turns (CLAUDE.md §Deferred)
 - [ ] Voice TTFA p95: normal turn < 500ms; tool-call turn < 1500ms (ADR 0012 split-gate)
-- [ ] Cook Mode Live API share ≥ 90% in beta (per spec §16 threshold)
+- [ ] Cook Mode Realtime voice share ≥ 90% in beta (per spec §16 threshold)
 - [ ] Preamble-present rate ≥ 90% in beta tool-call turns (per spec §16 threshold)
 
 Reference: `docs/qa/beta-qa-checklist.md` "Cook Mode — voice variant"; `docs/qa/perf-audit.md` voice TTFA section.
@@ -122,7 +122,8 @@ Per `docs/appstore/`:
 - [ ] 10 screenshots × 2 device classes (6.7" + 6.1") — per `screenshots.md` storyboard
 - [ ] 30s preview video (portrait, captioned, voice Cook Mode hero) — per `preview-video-script.md`
 - [ ] App Privacy nutrition label entered in App Store Connect (`app-privacy-details.md` is source of truth)
-- [ ] `Stir/App/PrivacyInfo.xcprivacy` present + accurate (committed 939df9b)
+- [x] `Stir/App/PrivacyInfo.xcprivacy` present + accurate (committed 939df9b; 2026-12-16 added the missing required-reason entries SystemBootTime 35F9.1 for `ProcessInfo.systemUptime` and UserDefaults 1C8F.1 for the App Group suite)
+- [ ] Widget + Share extensions ship their own `PrivacyInfo.xcprivacy` (added 2026-12-16 with UserDefaults 1C8F.1; tick after an archive shows both `.appex` bundles contain the file)
 - [ ] Paywall disclosure compliance audit passed (`paywall-disclosure-audit.md`)
 - [ ] Review notes filled (`review-notes.md` — demo account + scenarios + AI disclosure)
 - [ ] ToS URL https://getstir.app/terms returns HTTP 200 with legitimate content
@@ -138,7 +139,7 @@ Per `docs/legal/`:
 
 - [ ] Terms of Service finalized (lawyer-reviewed, [LEGAL REVIEW REQUIRED] markers resolved)
 - [ ] Privacy Policy finalized (lawyer-reviewed)
-- [ ] Food-safety disclaimer wording finalized (`food-safety-disclaimer.md` — 4 in-app copy sites: Cook Mode footer, Substitution result, Paywall fine-print, Settings > Privacy > AI Disclosure full screen)
+- [ ] Food-safety disclaimer wording finalized (`food-safety-disclaimer.md` — 4 in-app copy sites: Cook Mode footer, Substitution result, Paywall fine-print, Settings > About > About Stir's AI full screen). Code for all 4 sites landed 2026-12-16 (`Stir/Features/Settings/AIDisclosureView.swift`); wording still needs the lawyer checklist in that doc
 - [ ] CCPA deletion workflow tested end-to-end (`docs/runbooks/ccpa-deletion-workflow.md` pre-beta test section; legal-compliance companion at `docs/legal/ccpa-deletion-runbook.md`)
 - [ ] privacy@getstir.app mailbox provisioned + 48h SLA auto-responder live
 - [ ] support@getstir.app mailbox provisioned + 48h SLA auto-responder live
@@ -155,7 +156,7 @@ Per `docs/legal/`:
 - [ ] Backend rate limiting active (per-IP + per-user across all `/v1/*`)
 - [ ] RevenueCat webhook signature verified
 - [ ] Session pruning verified — voice cumulative tokens < 40K in 95%+ of sessions
-- [ ] Prod Supabase region adjacent to Gemini endpoint (verify per spec §21.30; us-central1 default)
+- [ ] Prod Supabase region checked against the AI providers' endpoints (spec §21.30 was written for Gemini; text now goes to Anthropic, voice streams app → OpenAI directly)
 - [ ] LOG_IP_SALT secret set on prod (per `docs/runbooks/ip-salt-rotation.md` — committed 82624b5)
 - [ ] APNs push delivery confirmed working
 
@@ -163,12 +164,12 @@ Per `docs/legal/`:
 
 ## 10. Code-level pre-flight (one-shots)
 
-- [ ] All in-app copy (paywall, Cook Mode, substitution, settings) uses correct cap numbers per ADR 0015 (Premium 13 voice, Pro 27 voice)
+- [x] All in-app copy (paywall, Cook Mode, substitution, settings) uses correct cap numbers per ADR 0015 (Premium 13 voice, Pro 27 voice) (2026-12-16: only `PaywallCard.swift` prints cap numbers; both match)
 - [ ] Spec §9, §10, §12 caps match CLAUDE.md (verified 2026-04-24, Phase 0; committed c452ad6)
-- [ ] No `[TBD]` / `XXX` / `FIXME-LAUNCH` markers in shipping code (`grep -rn "FIXME-LAUNCH\|TBD\|XXX" Stir/ --include="*.swift"` returns zero hits)
-- [ ] Privacy nutrition label aligns with `PrivacyInfo.xcprivacy` (subprocessor list + collected data types match)
+- [x] No `[TBD]` / `XXX` / `FIXME-LAUNCH` markers in shipping code (`grep -rn "FIXME-LAUNCH\|TBD\|XXX" Stir/ --include="*.swift"` returns zero hits; 2026-12-16 the only hits are "XXXL" Dynamic Type comments, not markers)
+- [x] Privacy nutrition label aligns with `PrivacyInfo.xcprivacy` (subprocessor list + collected data types match; 2026-12-16 all 9 data types match, and `app-privacy-details.md` now lists Anthropic + OpenAI to match Privacy Policy §5)
 - [ ] All third-party SDKs verified to ship privacy manifests (RevenueCat 5.68+, PostHog 3.54+, Sentry 8.58+; supabase-swift 2.43.1 doesn't ship one but isn't on Apple's listed SDK list — Daniel re-verifies at submission time)
-- [ ] CFBundleShortVersionString matches across main app + 2 extensions (1.0.0; committed 939df9b)
+- [x] CFBundleShortVersionString matches across main app + 2 extensions (1.0.0; committed 939df9b. 2026-12-16 the repo was actually at 0.1.0 everywhere; bumped project.yml, Info.plist and pbxproj to 1.0.0. Run `scripts/check-version-sync.sh` on the Mac to confirm)
 
 ---
 
@@ -211,10 +212,10 @@ Per spec §21.5:
 
 Per `docs/superpowers/plans/step-9-deferred-survey.md`:
 
-- [ ] M1 — Per-feature canned_fallback_json schema registry (DEFERRED in step-9 session pending Daniel's parallel WIP commit; ship before opening ops console to non-Daniel admins)
-- [ ] M2 — Source-IP HMAC salt (SHIPPED 82624b5)
-- [ ] M3 — stir_ops_cost_anomaly_scan session_id rewrite + runaway_session detector (DEFERRED in step-9 session; ship before beta scale ramp)
-- [ ] M4 — Error envelope drift protection (SHIPPED a9f2056)
+- [x] M1 — Per-feature canned_fallback_json schema registry (SHIPPED as SCA-81: `_shared/canned_fallback_schemas.ts`, wired into ops-admin; see docs/deferred-work.md)
+- [x] M2 — Source-IP HMAC salt (SHIPPED 82624b5)
+- [x] M3 — stir_ops_cost_anomaly_scan session_id rewrite + runaway_session detector (SHIPPED as SCA-121: migration 20260509144834_cost_anomaly_scan_session_id_rewrite.sql)
+- [x] M4 — Error envelope drift protection (SHIPPED a9f2056)
 - [ ] S3 — Pre-push hook (Tier-2; defer to v1.1 if not shipped)
 
 Items deferred to v1.1 (logged in `docs/roadmap/v2.md` — Phase 8):
