@@ -58,11 +58,11 @@ Frame count assumes 30fps.
 - **Visual:**
   - Microphone affordance pulses on-screen (Premium badge visible)
   - Voice bubble appears with transcribed user question: **"What's next?"**
-  - Spoken response audio plays (real Gemini Live audio, ~3-4 seconds of content)
+  - Spoken response audio plays (real OpenAI Realtime voice audio, ~3-4 seconds of content)
   - Text caption syncs to the spoken audio: **"Sauté the onions for 3 minutes."**
 - **Caption (layered under spoken-text caption):** "Hands-free. Premium."
 - **Audio:**
-  - The actual Gemini Live response voice (prerecorded from a demo session; use a real session — don't fake it)
+  - The actual Realtime voice response (prerecorded from a demo session; use a real session — don't fake it)
   - Music bed ducks -6dB during spoken audio
 
 ### 0:25–0:28 — Timer + substitution (90 frames)
@@ -108,11 +108,11 @@ Recommended sources:
 
 **Ducking profile:**
 - Full bed during 0:00-0:18 and 0:25-0:30
-- -6dB during 0:18-0:22 (voice hero) to let Gemini Live response be intelligible
+- -6dB during 0:18-0:22 (voice hero) to let the voice response be intelligible
 
 **Voice Cook Mode audio:**
-- Record during a real device session on the demo account. Ask the question out loud ("what's next?") after entering Cook Mode voice; the Gemini Live response is the 3-4s of spoken audio for the hero shot.
-- If the Gemini response includes unwanted background context (e.g., it confirms what the user asked), trim to the first 2-3 seconds of the actual instruction ("Sauté the onions for 3 minutes...").
+- Record during a real device session on the demo account. Ask the question out loud ("what's next?") after entering Cook Mode voice; the voice response is the 3-4s of spoken audio for the hero shot.
+- If the voice response includes unwanted background context (e.g., it confirms what the user asked), trim to the first 2-3 seconds of the actual instruction ("Sauté the onions for 3 minutes...").
 
 ---
 
@@ -166,5 +166,5 @@ Recommended sources:
 
 - **No release forms required** — video shows no recognizable faces (use B-roll with hands-only or fridge-interior-only; no selfies or people visible).
 - **Music licensing** — if using Apple Music for Developers, no attribution required in-app or in video credits. If using Epidemic Sound/Artlist, verify Apple App Store preview video is within their licensed use terms.
-- **Gemini Live audio** — Google's paid-tier API policy explicitly states content is not used for model improvement; using the real response audio in the preview is fine.
+- **Realtime voice audio** — OpenAI's API policy excludes API data from model training by default; using the real response audio from a demo-account session in the preview is fine.
 - **No medical/food-safety claims** — the preview shows "Sauté the onions for 3 minutes" which is ordinary cooking guidance; avoid any claim about dietary optimization, nutrition benefits, or allergen safety that would violate the spec §19 claims-risk posture.

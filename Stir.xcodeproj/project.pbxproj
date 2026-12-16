@@ -74,6 +74,7 @@
 		3334BAB679FB334A1FA1F52B /* VoiceSessionStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFF0AB8E20B8FEEE5E1F06D2 /* VoiceSessionStateTests.swift */; };
 		335A73CED94D3A086B028F95 /* GroceryList+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74C8F073249E8EEA78771A0B /* GroceryList+Extensions.swift */; };
 		34F5BB054D4402919ED8FD1A /* SettingsRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BE0F7D2870E6BDBBC41EDE6 /* SettingsRootView.swift */; };
+		7E4D18374D4FDE9122308AEC /* AIDisclosureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31D1C8963E8D8671D79BD5AC /* AIDisclosureView.swift */; };
 		35AC70781E412739ED5B3A1F /* SavedMealsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F35DD33113B45A04F1536B90 /* SavedMealsView.swift */; };
 		3724BB985AD975A318B6E9E2 /* PaywallTelemetryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D279A41476DE0266247CD8FC /* PaywallTelemetryTests.swift */; };
 		3726C7BE5367975957C1161B /* NotificationSchedulerKitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201385F87AFEC628A5753765 /* NotificationSchedulerKitTests.swift */; };
@@ -388,6 +389,8 @@
 		FE10D712CCAA13E85A8DE71F /* HouseholdProfileRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B8E297F2934A70F8D80BEB7 /* HouseholdProfileRepository.swift */; };
 		FE792009FD941D33DC4D65C2 /* DesignSystemContrastTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8BD7C88A835FFB1A9498015 /* DesignSystemContrastTests.swift */; };
 		FF707EDAE5ED2E58F3AF6183 /* TextButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79EEF31ED777951AF778AD00 /* TextButton.swift */; };
+		F245638C46126E70DE53A834 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E59D5DACBF7CF750BE78129E /* PrivacyInfo.xcprivacy */; };
+		E5FE24B48BA603A52AEB1B4D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2CAAFFE3F37E51BADD8CEC15 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -471,6 +474,7 @@
 		1A4FB21256F0B5D56111DA49 /* AppGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroup.swift; sourceTree = "<group>"; };
 		1A678963101108CE2077E4BE /* RootCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootCoordinator.swift; sourceTree = "<group>"; };
 		1BE0F7D2870E6BDBBC41EDE6 /* SettingsRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsRootView.swift; sourceTree = "<group>"; };
+		31D1C8963E8D8671D79BD5AC /* AIDisclosureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIDisclosureView.swift; sourceTree = "<group>"; };
 		1BFBBAD7AF177A948135B796 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		1DC5321E6BA6620E00B90593 /* CameraService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraService.swift; sourceTree = "<group>"; };
 		1E5D8820BFEA7D2A900E637B /* KitchenEquipment+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "KitchenEquipment+Extensions.swift"; sourceTree = "<group>"; };
@@ -773,6 +777,8 @@
 		FE518CF2D38BB59752E91969 /* OnboardingRouterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingRouterTests.swift; sourceTree = "<group>"; };
 		FF8D946132AFBD4013A90040 /* StirGlyph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StirGlyph.swift; sourceTree = "<group>"; };
 		"TEMP_B931532A-2E27-4ADE-A21B-2D9B6B5DCAEA" /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		E59D5DACBF7CF750BE78129E /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		2CAAFFE3F37E51BADD8CEC15 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1145,6 +1151,7 @@
 				BBD287009FA0BEF2EC99BC52 /* HouseholdPreferencesView.swift */,
 				FD93A0E0BB000928DFE0EDC7 /* NotificationPrefsView.swift */,
 				1BE0F7D2870E6BDBBC41EDE6 /* SettingsRootView.swift */,
+				31D1C8963E8D8671D79BD5AC /* AIDisclosureView.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -1157,6 +1164,7 @@
 				716195C66F01014A62815D22 /* StirWidgetsBundle.swift */,
 				94F4A1DD9C752F0E6F25ADFC /* TimerLiveActivity.swift */,
 				CAF37DA19B86E1118F282ABF /* TonightWidget.swift */,
+				E59D5DACBF7CF750BE78129E /* PrivacyInfo.xcprivacy */,
 			);
 			path = StirWidgets;
 			sourceTree = "<group>";
@@ -1489,6 +1497,7 @@
 				C11E86D1ACE7EBA728A2075E /* Info.plist */,
 				8F1F367C8D09B22A6FA357A4 /* ShareExtensionRootView.swift */,
 				9034881D462D6EE53C5EF90B /* ShareViewController.swift */,
+				2CAAFFE3F37E51BADD8CEC15 /* PrivacyInfo.xcprivacy */,
 				E559382264F786E632B90E55 /* StirShareExtension.entitlements */,
 			);
 			path = StirShareExtension;
@@ -1619,6 +1628,7 @@
 			buildPhases = (
 				57ED9F9CD2AD6DB24284686C /* Sources */,
 				35F6BF48BFB004500EF1C5A3 /* Frameworks */,
+				D64BD238BE4FF51DE48ADDB6 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -1637,6 +1647,7 @@
 			buildPhases = (
 				11D5DE36E075A793F76F1189 /* Sources */,
 				1536DFA389EC9EA2BD69EB43 /* Frameworks */,
+				F76FA77836239454A7BC5C2A /* Resources */,
 			);
 			buildRules = (
 			);
@@ -1711,6 +1722,22 @@
 				8E6A25495C2D327AD46792D8 /* Assets.xcassets in Resources */,
 				FB8D4358674DE6A4B191C78D /* PrivacyInfo.xcprivacy in Resources */,
 				81EA95F2594EAE0373A6984A /* sample_solve.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D64BD238BE4FF51DE48ADDB6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F245638C46126E70DE53A834 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F76FA77836239454A7BC5C2A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E5FE24B48BA603A52AEB1B4D /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2038,6 +2065,7 @@
 				B92301183E9FC07571959AE1 /* SentryReporting.swift in Sources */,
 				04E5EBC3A45393DA0AD37C33 /* SessionDTOs.swift in Sources */,
 				34F5BB054D4402919ED8FD1A /* SettingsRootView.swift in Sources */,
+				7E4D18374D4FDE9122308AEC /* AIDisclosureView.swift in Sources */,
 				030A9B8F543FF9B30B93941D /* SetupKitchenView.swift in Sources */,
 				1E091320FB07E7285F5F0AA8 /* SetupPreferencesView.swift in Sources */,
 				9415FF1F910F082B3335DB3C /* Shadow.swift in Sources */,
@@ -2162,7 +2190,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Extensions/StirShareExtension/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.scalinity.stir.shareextension;
 				PRODUCT_NAME = StirShareExtension;
 				SKIP_INSTALL = YES;
@@ -2182,7 +2210,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Extensions/StirWidgets/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.scalinity.stir.widgets;
 				PRODUCT_NAME = StirWidgets;
 				SKIP_INSTALL = YES;
@@ -2221,7 +2249,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Extensions/StirShareExtension/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.scalinity.stir.shareextension;
 				PRODUCT_NAME = StirShareExtension;
 				SKIP_INSTALL = YES;
@@ -2240,7 +2268,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Extensions/StirWidgets/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.scalinity.stir.widgets;
 				PRODUCT_NAME = StirWidgets;
 				SKIP_INSTALL = YES;

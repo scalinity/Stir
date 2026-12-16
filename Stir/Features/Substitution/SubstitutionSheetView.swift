@@ -302,6 +302,10 @@ struct SubstitutionSheetView: View {
                     .accessibilityHint("Use this substitute in the recipe")
                 }
                 .padding(.top, CGFloat.Stir.space2)
+
+                // Release gate §8: food-safety footer on every
+                // substitution result (docs/legal/food-safety-disclaimer.md).
+                FoodSafetyFootnote(text: FoodSafetyCopy.substitutionFooter, alignment: .leading)
             }
             .padding(CGFloat.Stir.space5)
         }

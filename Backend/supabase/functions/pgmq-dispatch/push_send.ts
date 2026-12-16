@@ -10,6 +10,7 @@
 
 import { z } from 'zod';
 import type { createServiceClient } from '../_shared/db.ts';
+import { APNS_TOKEN_REGEX } from '../_shared/regex.ts';
 import {
   type APNsPushInput,
   type APNsPushResult,
@@ -30,7 +31,7 @@ export const PushSendPayloadSchema = z.object({
   title: z.string().min(1).max(256),
   body: z.string().min(1).max(2048),
   deep_link: z.string().regex(/^stir:\/\//).max(512).optional(),
-  apns_token: z.string().regex(/^[0-9a-fA-F]{64}$/),
+  apns_token: z.string().regex(APNS_TOKEN_REGEX),
   environment: z.enum(['production', 'sandbox']),
 }).strict();
 

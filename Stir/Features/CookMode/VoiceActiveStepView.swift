@@ -61,6 +61,10 @@ struct VoiceActiveStepView: View {
             VStack(spacing: CGFloat.Stir.space2) {
                 activeTimerPill
                 listeningPill
+                // Release gate §8: same food-safety footer as the
+                // non-voice step card, so it shows in both Cook Mode
+                // layouts.
+                FoodSafetyFootnote(text: FoodSafetyCopy.cookModeFooter)
             }
             .padding(.horizontal, CGFloat.Stir.space4)
             .padding(.bottom, CGFloat.Stir.space3)

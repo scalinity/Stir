@@ -10,7 +10,7 @@ import type { FieldError } from './errors.ts';
 // validation.ts and auth.ts can consume without forming a peer-to-peer
 // import edge. Re-exported below to preserve the SCA-380 callers that
 // imported `UUID_V4_REGEX` from validation.ts.
-import { CONTROL_CHAR_REGEX, UUID_V4_REGEX } from './regex.ts';
+import { APNS_TOKEN_REGEX, CONTROL_CHAR_REGEX, UUID_V4_REGEX } from './regex.ts';
 export { UUID_V4_REGEX } from './regex.ts';
 
 // ---------------------------------------------------------------------------
@@ -766,7 +766,10 @@ export type GroceryGenerateRequest = z.infer<typeof GroceryGenerateRequest>;
 // token grant and on every prefs-change. Idempotent by (canonical_user_key,
 // environment, apns_token) — re-registering the same token is a no-op UPDATE.
 //
-// apns_token: 64-hex-char Apple device token. Validated by length + charset.
+// apns_token: hex-encoded Apple device token. Apple documents device tokens
+//   as variable length and says not to hard-code their size; today's tokens
+//   are 32 bytes (64 hex chars) but longer ones must still register.
+//   `APNS_TOKEN_REGEX` (regex.ts) accepts 32..100 bytes, even length.
 // environment: 'production' (release) or 'sandbox' (TestFlight + DEBUG).
 // notification_prefs: opt-in flags iOS surfaces in Settings → Notifications.
 //
@@ -777,10 +780,8 @@ export type GroceryGenerateRequest = z.infer<typeof GroceryGenerateRequest>;
 // silently sent both regardless of user opt-out. Each category an
 // iOS user can receive needs a flag here.
 
-const APNS_TOKEN_REGEX = /^[0-9a-fA-F]{64}$/;
-
 export const PushRegisterRequest = z.object({
-  apns_token: z.string().regex(APNS_TOKEN_REGEX, 'must be 64 hex characters'),
+  apns_token: z.string().regex(APNS_TOKEN_REGEX, 'must be 64-200 hex characters (even length)'),
   environment: z.enum(['production', 'sandbox']),
   notification_prefs: z.object({
     import_completion: z.boolean(),

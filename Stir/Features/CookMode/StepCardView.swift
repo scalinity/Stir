@@ -524,6 +524,9 @@ struct StepCardView: View {
             voiceRow
             askRow
             navigationRow
+            // Release gate §8: food-safety footer, always visible during
+            // an active cooking session (docs/legal/food-safety-disclaimer.md).
+            FoodSafetyFootnote(text: FoodSafetyCopy.cookModeFooter)
         }
         .padding(.horizontal, CGFloat.Stir.space4)
         .padding(.top, CGFloat.Stir.space3 - 2) // 10pt
