@@ -20,3 +20,12 @@ export const UUID_V4_REGEX =
 // malicious client can't inject CRLF (`"1.0.0\r\nfake_log_line
 // spoofed=true"`) into a downstream structured-log parser.
 export const CONTROL_CHAR_REGEX = /[\x00-\x1f\x7f-\x9f]/;
+
+// APNs device token, hex-encoded. Apple documents device tokens as
+// variable length ("don't hard-code their size"); today's tokens are
+// 32 bytes (64 hex chars), and 100 bytes is the published ceiling.
+// Accept any even-length hex string of 32..100 bytes so a longer
+// token from a future iOS still registers and still sends. Shared by
+// `/v1/push/register` (validation.ts) and the pgmq push_send payload
+// guard so the two boundaries can't drift apart.
+export const APNS_TOKEN_REGEX = /^(?:[0-9a-fA-F]{2}){32,100}$/;

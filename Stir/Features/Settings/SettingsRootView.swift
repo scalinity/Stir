@@ -712,6 +712,27 @@ struct SettingsRootView: View {
                 StirRowDivider(insetMatchingTile: true)
                 aboutLink("Support", url: "mailto:support@getstir.app")
                 StirRowDivider(insetMatchingTile: true)
+                // Release gate §8: full AI and food-safety disclosure
+                // (docs/legal/food-safety-disclaimer.md, site 4).
+                NavigationLink {
+                    AIDisclosureView()
+                } label: {
+                    HStack(spacing: CGFloat.Stir.space3) {
+                        Text("About Stir's AI")
+                            .stirFont(.labelLg)
+                            .foregroundStyle(Color.Stir.textPrimary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(Color.Stir.textTertiary)
+                            .accessibilityHidden(true)
+                    }
+                    .padding(.horizontal, CGFloat.Stir.space3Half)
+                    .padding(.vertical, CGFloat.Stir.space3Half)
+                    .contentShape(Rectangle())
+                }
+                .accessibilityHint("Explains how Stir uses AI and its food-safety limits.")
+                StirRowDivider(insetMatchingTile: true)
                 // SCA-61 — in-app CCPA deletion. Privacy Policy §7.7
                 // mandates this surface as the primary path; the email
                 // fallback at privacy@getstir.app is preserved on the

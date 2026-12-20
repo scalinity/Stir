@@ -98,8 +98,9 @@ Age rating: 4+. No user-generated content, no in-app chat, no profanity, no exte
 ```
 AI content:
 
-Stir uses Google Gemini (Flash, Flash-Lite, and Flash Live Preview) for
-all AI features:
+Stir uses Anthropic's Claude API for text and image features and
+OpenAI's Realtime API for Premium voice. An operator-selected Google
+Gemini route can serve text/image requests as a fallback. AI features:
 - Scan parse → ingredients from photos
 - Dinner solve → 3 dinner suggestions
 - Substitution → ingredient swap suggestions
@@ -111,12 +112,12 @@ dietary, or food-safety authority. A food-safety disclaimer is visible:
 - In Cook Mode footer during active cooking sessions
 - In every Substitution result
 - In Plan & Billing paywall fine-print
-- In Settings > Privacy > AI Disclosure
+- In Settings > About > About Stir's AI
 
-Privacy Policy (https://getstir.app/privacy) explicitly names Google
-Gemini, Supabase, RevenueCat, PostHog, Sentry, and Apple CloudKit/APNs
-as data subprocessors. Google paid-tier API policy: content is not
-used to improve their products.
+Privacy Policy (https://getstir.app/privacy) explicitly names Anthropic,
+OpenAI, Google (Gemini fallback), Supabase, RevenueCat, PostHog, Sentry,
+and Apple CloudKit/APNs as data subprocessors. Anthropic and OpenAI API
+data is excluded from model training by default.
 
 No user-generated content is shared publicly. Stir has no social layer,
 no in-app feed, no third-party login.
